@@ -1,4 +1,4 @@
-The `TypeScriptModelsGenerator` class is available in the `@goast/typescript` NPM package.
+The `TypeScriptModelsGenerator` class is available in the [`@goast/typescript`](https://www.npmjs.com/package/@goast/typescript) NPM package.
 
 ## Input
 
@@ -31,22 +31,23 @@ The `TypeScriptModelsGenerator` does not use any input data.
 | preferUnknown | `boolean` | `true` | Whether to prefer `unknown` over `any`. |
 | useSingleQuotes | `boolean` | `true` | Whether to use single quotes for strings. |
 
-### TypeScript models generator configuration
+### `TypeScriptModelsGenerator` configuration
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | enumGeneration | `'union' \| 'prefer-enum'` | `'union'` | Determines how to generate enums.<ul><li>**`'union'`**: Generate enums as union types.<li>**`'prefer-enum'`**: Generate enums as `enum` if possible, otherwise as union types.</ul> |
 | immutableTypes | `boolean` | `false` | Whether to generate immutable types. |
 | inlineUnnamedSchemas | `boolean` | `true` | Whether to inline unnamed schemas. If `false`, unnamed schemas will be generated as separate types. |
-| modelsDirPath | `string` | `'models'` | The directory where the models should be saved. The path is relative to the output directory. |
+| modelsDir | `string` | `'models'` | The directory where the models should be saved. The path is relative to the output directory. |
+| modelFileNameCasing | `ExtendedStringCasing` (nullable) | `undefined` | The casing of the model file names. If nullish, the `fileNameCasing` is used. |
 | typeDeclaration | `'type' \| 'prefer-interface'` | `'type'` | Determines how to declare types.<ul><li>**`'type'`**: Always declare types as `type`.<li>**`'prefer-interface'`**: Prefer `interface` over `type` if possible.</ul> |
-| indexFilePath | `string \| null` | `'models.ts'` | The path to the index file where all models should be exported. The path is relative to the output directory. If null, no index file will be generated. |
+| modelsIndexFile | `string` (nullable) | `'models.ts'` | The path to the index file where all models should be exported. The path is relative to the output directory. If nullish, no index file will be generated. |
 
 ## Output
 
 The `TypeScriptModelsGenerator` generates the following TypeScript files:
-- One file for each schema that is placed in the `{outputDir}/{modelsDirPath}` directory.
-- (optional) An index file that exports all models at `{outputDir}/{indexFilePath}`.
+- One file for each schema that is placed in the `{outputDir}/{modelsDir}` directory.
+- (optional) An index file that exports all models at `{outputDir}/{indexFile}`.
 
 It also provides the following data that can be used by subsequent generators:
 - `typescript.models`: A record that maps the schema id (`ApiSchema['id']`) to the following information about the generated model:
@@ -58,32 +59,58 @@ It also provides the following data that can be used by subsequent generators:
 
 ## Extensibility
 
-The `TypeScriptModelsGenerator` can be extended by implementing a class that extends the `DefaultTypeScriptModelGenerator` class. 
+To extend the functionality of the `TypeScriptModelsGenerator`, you have two options:
 
-This class can then be either directly used to initialize an instance of the `TypeScriptModelsGenerator` or a new class can be created that extends the `TypeScriptModelsGenerator` and passes the custom implementation to the constructor of the `TypeScriptModelsGenerator`.
+1. Create a class that extends the `DefaultTypeScriptModelGenerator` class.
+2. Create a class that implements the `TypeScriptModelGenerator` interface.
 
-### Example (Directly using `DefaultTypeScriptModelGenerator`)
+You can use the custom implementation in two ways:
+
+1. Initialize an instance of the `TypeScriptModelsGenerator` with the custom class directly.
+2. Create a new class that extends the `TypeScriptModelsGenerator` and pass the custom implementation to its constructor.
+
+These approaches allow you to customize and enhance the behavior of the `TypeScriptModelsGenerator` to meet your specific requirements.
+
+### Examples
+
+#### Create a custom generator by extending the `DefaultTypeScriptModelGenerator` class
 ```typescript
-import { Factory, OpenApiGenerator } from '@goast/core';
-import { DefaultTypeScriptModelGenerator, TypeScriptModelsGenerator } from '@goast/typescript';
+import { DefaultTypeScriptModelGenerator } from '@goast/typescript';
 
 class CustomTypeScriptModelGenerator extends DefaultTypeScriptModelGenerator {
   // Implement custom methods and method overrides here
 }
+```
+
+#### Create a custom generator by implementing the `TypeScriptModelsGenerator` interface
+```typescript
+import {
+  TypeScriptComponentOutput,
+  TypeScriptModelGenerator,
+  TypeScriptModelGeneratorContext
+} from '@goast/typescript';
+
+class CustomTypeScriptModelGenerator implements TypeScriptModelGenerator {
+  public generate(ctx: TypeScriptModelGeneratorContext): TypeScriptComponentOutput {
+    // Implement custom generation logic here
+  }
+}
+```
+
+#### Use the custom generator directly
+```typescript
+import { Factory, OpenApiGenerator } from '@goast/core';
+import { TypeScriptModelsGenerator } from '@goast/typescript';
 
 new OpenApiGenerator({ outputDir: 'out' })
   .useValue(new TypeScriptModelsGenerator(Factory.fromType(CustomTypeScriptModelGenerator)))
   .parseAndGenerateFromDir('.openapi');
 ```
 
-### Example (Creating a new class)
+#### Use the custom generator by extending the `TypeScriptModelsGenerator` class
 ```typescript
 import { Factory, OpenApiGenerator } from '@goast/core';
-import { DefaultTypeScriptModelGenerator, TypeScriptModelsGenerator } from '@goast/typescript';
-
-class CustomTypeScriptModelGenerator extends DefaultTypeScriptModelGenerator {
-  // Implement custom methods and method overrides here
-}
+import { TypeScriptModelsGenerator } from '@goast/typescript';
 
 class CustomTypeScriptModelsGenerator extends TypeScriptModelsGenerator {
   constructor() {
