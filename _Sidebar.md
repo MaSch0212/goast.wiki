@@ -1,1 +1,4 @@
+- [Home](Home.md)
 - [Generators](Generators.md)
+    - [TypeScript](Generators/TypeScript%20Generators.md)
+    - [Kotlin](Generators/Kotlin%20Generators.md)
