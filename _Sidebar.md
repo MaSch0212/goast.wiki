@@ -1,4 +1,5 @@
 - [Home](Home)
 - [Generators](Generators)
     - [TypeScript](TypeScript%20Generators)
+        - [TypeScript Models Generator](TypeScript%20Models%20Generator)
     - [Kotlin](Kotlin%20Generators)
