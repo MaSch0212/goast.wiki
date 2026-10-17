@@ -16,3 +16,6 @@
         - [Kotlin OkHttp3 Clients Generator](Kotlin%20OkHttp3%20Clients%20Generator)
         - [Kotlin Spring Controllers Generator](Kotlin%20Spring%20Controllers%20Generator)
         - [Kotlin Spring Reactive Web Clients Generator](Kotlin%20Spring%20Reactive%20Web%20Clients%20Generator)
+    - [Go](Go%20Generators)
+        - [Go Models Generator](Go%20Models%20Generator)
+        - [Go Servers Generator](Go%20Servers%20Generator)

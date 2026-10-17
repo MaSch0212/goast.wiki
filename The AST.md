@@ -4,8 +4,9 @@ The base class is `AstNode` in `packages/core/src/ast/node.ts`. Each language pa
 
 - `@goast/typescript`: `ast/nodes/` (one file per node), `ast/utils/` (write helpers) and `ast/references/` (pre-built references). The namespace is exported as `ts`.
 - `@goast/kotlin`: the same layout, exported as `kt`.
+- `@goast/go`: the same layout, exported as `go`.
 
-The examples use `ts` and `kt`. Code that emits Kotlin is still written in TypeScript.
+The examples use `ts` and `kt`. Code that emits Kotlin or Go is still written in TypeScript.
 
 ## Why an AST
 
@@ -117,21 +118,21 @@ Each node has a factory whose name is the node name with the package prefix in l
 
 The two packages mirror each other. Most nodes have a counterpart with the same name:
 
-| Node | TypeScript (`ts.`) | Kotlin (`kt.`) |
-| --- | --- | --- |
-| Class | `class` | `class` |
-| Interface | `interface` | `interface` |
-| Property | `property` | `property` |
-| Function or method | `method` | `function` |
-| Constructor | `constructor` | `constructor` |
-| Reference | `reference` | `reference` |
-| Doc comment | `doc` | `doc` |
-| Decorator or annotation | `decorator` | `annotation` |
-| Parameter | `parameter` | `parameter` |
-| Enum | `enum` | `enum` |
-| Object literal | `object` | `object` |
+| Node | TypeScript (`ts.`) | Kotlin (`kt.`) | Go (`go.`) |
+| --- | --- | --- | --- |
+| Class | `class` | `class` | `struct` |
+| Interface | `interface` | `interface` | `interface` |
+| Property | `property` | `property` | `field` |
+| Function or method | `method` | `function` | `function`, or `method` for a method of a type |
+| Constructor | `constructor` | `constructor` | none |
+| Reference | `reference` | `reference` | `reference` |
+| Doc comment | `doc` | `doc` | `doc` |
+| Decorator or annotation | `decorator` | `annotation` | none, struct tags are the `tag` option of `field` |
+| Parameter | `parameter` | `parameter` | `parameter` |
+| Enum | `enum` | `enum` | none, a type declaration with `const` |
+| Object literal | `object` | `object` | none |
 
-Both namespaces also export `Node`, `refs`, `toNode` and `getBuilderOptions`. Kotlin additionally exports `writeNode` and `writeNodes`.
+Both namespaces also export `Node`, `refs`, `toNode` and `getBuilderOptions`. Kotlin additionally exports `writeNode` and `writeNodes`. Go has no classes, enums, decorators or object literals, so the `go` namespace exports `Node`, `refs`, `render`, `writeNode` and `writeNodes` instead, and a type declaration with its constants is written with `go.typeDeclaration` and `go.const`.
 
 Every factory carries a `.write(builder, nodes)` helper. It accepts one node, an array of nodes or nullish entries. Nullish entries are skipped, and the rest are written one after another with nothing between them, so line breaks must come from the nodes themselves:
 
@@ -273,6 +274,14 @@ So `kt.refs.string()` emits `String`, and `kt.refs.list([kt.refs.string()])` emi
 The file builder always uses this default list. `KotlinFileBuilder` creates its import collection with default options, so the `globalImports` setting of the generator configuration does not change what it writes.
 
 `ktReference.import(builder, references)` adds the imports of several references without writing them. Both `ts.Reference` and `kt.Reference` have a static `registerAddImportHandler`, which lets a builder class other than the file builder handle imports.
+
+### Go
+
+`goReference(name, importPath, options)` works the same way, with `go.reference` as the factory. Its options are `packageName`, for a package whose declared name differs from the last segment of its path, and `typeArguments`. A reference without an import path is a builtin, such as `go.refs.string()`, which emits `string` and adds no import.
+
+`GoFileBuilder.addImport` returns no name for the builder's own import path, so references to the package the file belongs to are written without a qualifier. Any other package is imported, and the reference is written with the name of the package, so `go.reference('Unmarshal', 'encoding/json')` emits `json.Unmarshal` and adds `import "encoding/json"`. If two packages share a name, the later one gets a counter (`rand2`). The builtins of `go.refs` follow the same rules, and `go.refs.time.time()` emits `time.Time` with its import.
+
+Go nodes write their imports into a `GoFileBuilder`, which takes the package name and its import path as its first two constructor arguments, followed by the generator options.
 
 ## Injection points
 

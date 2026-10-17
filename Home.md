@@ -18,5 +18,6 @@ Start here if you want to understand how gOAst works, extend a generator, or wri
 - [Generators](Generators) — everything that ships with gOAst.
     - [TypeScript](TypeScript%20Generators)
     - [Kotlin](Kotlin%20Generators)
+    - [Go](Go%20Generators)
 
 Use the sidebar to navigate the wiki.
