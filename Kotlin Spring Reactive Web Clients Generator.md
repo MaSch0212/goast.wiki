@@ -1,5 +1,9 @@
 The `KotlinSpringReactiveWebClientsGenerator` class is available in the [`@goast/kotlin`](https://www.npmjs.com/package/@goast/kotlin) NPM package and emits Spring WebFlux `WebClient`-based reactive clients.
 
+## Purpose
+
+The `KotlinSpringReactiveWebClientsGenerator` writes client code that calls someone else's OpenAPI-described API through Spring WebFlux's `WebClient`. It is the client-side counterpart of the [Kotlin Spring Controllers Generator](Kotlin%20Spring%20Controllers%20Generator), which writes the server side. Each operation gets a `suspend` extension function on `WebClient` that returns the response body as its model type, so you call it from a coroutine rather than working with `Mono` or `Flux` values. Choose it when your application already uses Spring WebFlux and you want non-blocking calls through `WebClient`; for a plain blocking client built on OkHttp, use the [Kotlin OkHttp3 Clients Generator](Kotlin%20OkHttp3%20Clients%20Generator) instead. Like the OkHttp3 generator, it reads its request and response types from the output of the [Kotlin Models Generator](Kotlin%20Models%20Generator), so that generator has to run first.
+
 ## Input
 
 The `KotlinSpringReactiveWebClientsGenerator` requires the following input data:

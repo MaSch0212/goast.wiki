@@ -1,5 +1,9 @@
 The `KotlinOkHttp3ClientsGenerator` class is available in the [`@goast/kotlin`](https://www.npmjs.com/package/@goast/kotlin) NPM package.
 
+## Purpose
+
+The `KotlinOkHttp3ClientsGenerator` writes client code that calls an OpenAPI-described API: one client class per service, with a method for each operation that takes typed parameters and returns the model type of the response. The methods execute their requests with OkHttp and block until the response arrives, and the generator also writes the shared infrastructure the clients need, such as the request and error types and the object mapper. This is client-side code, the counterpart of the [Kotlin Spring Controllers Generator](Kotlin%20Spring%20Controllers%20Generator), which writes the server side. It reads the request and response types from the output of the [Kotlin Models Generator](Kotlin%20Models%20Generator), so that generator has to run first. Choose this generator for a plain, blocking client built on OkHttp, and use the [Kotlin Spring Reactive Web Clients Generator](Kotlin%20Spring%20Reactive%20Web%20Clients%20Generator) instead when your code runs on Spring WebFlux and needs non-blocking calls.
+
 ## Input
 
 The `KotlinOkHttp3ClientsGenerator` requires the following input data:

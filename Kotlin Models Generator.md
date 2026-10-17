@@ -1,5 +1,9 @@
 The `KotlinModelsGenerator` class is available in the [`@goast/kotlin`](https://www.npmjs.com/package/@goast/kotlin) NPM package.
 
+## Purpose
+
+The `KotlinModelsGenerator` turns the schemas of your OpenAPI document into Kotlin model types: `data class`es for objects, `enum class`es for enumerations, and built-in Kotlin types such as `String`, `List<...>` or `Map<String, ...>` for everything else. Each model that needs its own declaration gets a file of its own, annotated for Jackson, Jakarta Validation and Swagger by default. Use it when you want typed request and response bodies in Kotlin, whether you are writing a server that implements the API or a client that calls it. The other Kotlin generators depend on its output: the [Kotlin OkHttp3 Clients Generator](Kotlin%20OkHttp3%20Clients%20Generator), the [Kotlin Spring Controllers Generator](Kotlin%20Spring%20Controllers%20Generator) and the [Kotlin Spring Reactive Web Clients Generator](Kotlin%20Spring%20Reactive%20Web%20Clients%20Generator) read the Kotlin type of each body and parameter from it, so this generator has to run before them. See [Generation Pipeline](Generation%20Pipeline) for how the generators are chained.
+
 ## Input
 
 The `KotlinModelsGenerator` does not use any input data.

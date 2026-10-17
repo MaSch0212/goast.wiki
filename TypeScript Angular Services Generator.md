@@ -1,5 +1,11 @@
 The `TypeScriptAngularServicesGenerator` class is available in the [`@goast/typescript`](https://www.npmjs.com/package/@goast/typescript) NPM package.
 
+## Purpose
+
+The `TypeScriptAngularServicesGenerator` writes one injectable Angular service per API service (tag), with a method for each endpoint and the response types of those methods. Each service sends its requests through Angular's `HttpClient`, and its methods return an abortable promise of the response. Use it in an Angular application, where you want the API calls provided through Angular's dependency injection. The services are provided either in the root injector or through the generated `provideApiClients` function, depending on `provideKind`.
+
+Outside Angular, or where you do not want a dependency on `HttpClient`, use the [Fetch Clients Generator](TypeScript%20Fetch%20Clients%20Generator) instead. It has no framework dependency and calls `fetch` directly. Like the other client and stub generators, this one reads its types from the [Models Generator](TypeScript%20Models%20Generator), so run that generator ahead of it in the pipeline.
+
 ## Input
 
 The `TypeScriptAngularServicesGenerator` requires the following input data:

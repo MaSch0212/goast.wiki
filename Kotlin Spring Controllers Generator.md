@@ -1,5 +1,9 @@
 The `KotlinSpringControllersGenerator` class is available in the [`@goast/kotlin`](https://www.npmjs.com/package/@goast/kotlin) NPM package.
 
+## Purpose
+
+The `KotlinSpringControllersGenerator` writes the server side of a Spring Boot API in Kotlin. For each service it generates an API interface that carries the Spring and Swagger annotations, a controller that routes requests to a delegate, and the delegate interface, which you implement with your business logic. If no delegate is registered, the default delegate answers with `501 Not Implemented`, so the endpoints exist before you write any logic. Use it when you are building a service that has to serve an API described by an OpenAPI document, as opposed to calling one: the [Kotlin OkHttp3 Clients Generator](Kotlin%20OkHttp3%20Clients%20Generator) and the [Kotlin Spring Reactive Web Clients Generator](Kotlin%20Spring%20Reactive%20Web%20Clients%20Generator) cover the client side. It reads the Kotlin type of every request and response body from the output of the [Kotlin Models Generator](Kotlin%20Models%20Generator), so that generator has to run before this one.
+
 ## Input
 
 The `KotlinSpringControllersGenerator` requires the following input data:

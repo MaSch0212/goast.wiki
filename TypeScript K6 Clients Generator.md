@@ -1,5 +1,11 @@
 The `TypeScriptK6ClientsGenerator` class is available in the [`@goast/typescript`](https://www.npmjs.com/package/@goast/typescript) NPM package. It generates clients for the [k6](https://k6.io) load-testing tool, one per API service (tag), together with the response model types of their endpoints.
 
+## Purpose
+
+The `TypeScriptK6ClientsGenerator` writes one client per API service (tag) for the [k6](https://k6.io) load-testing tool, together with a response type per endpoint that is typed by status code. Use it to write load-test scripts that call your API. The generated clients import `k6/http`, which exists only inside the k6 runtime, so they cannot be used in application code or in tests that run under Node.js. For application code, use the [Fetch Clients Generator](TypeScript%20Fetch%20Clients%20Generator) or the [Angular Services Generator](TypeScript%20Angular%20Services%20Generator) instead.
+
+The response types reference the schema types written by the [Models Generator](TypeScript%20Models%20Generator), so that generator must run before this one.
+
 ## Input
 
 The `TypeScriptK6ClientsGenerator` requires the following input data:

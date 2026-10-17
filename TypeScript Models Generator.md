@@ -1,5 +1,11 @@
 The `TypeScriptModelsGenerator` class is available in the [`@goast/typescript`](https://www.npmjs.com/package/@goast/typescript) NPM package.
 
+## Purpose
+
+The `TypeScriptModelsGenerator` writes a TypeScript file for each schema in the specification, containing the types, interfaces and enums that describe the request and response bodies of the API. It generates no client code, so its output is type declarations only, and enums only if you choose `prefer-enum`. Use it when your code already makes the HTTP calls, or uses a client from another tool, and you only need the data types.
+
+The [Fetch Clients](TypeScript%20Fetch%20Clients%20Generator), [Angular Services](TypeScript%20Angular%20Services%20Generator), [Easy Network Stubs](TypeScript%20Easy%20Network%20Stubs%20Generator) and [K6 Clients](TypeScript%20K6%20Clients%20Generator) generators all reference the types that this generator writes instead of declaring their own. Run this generator ahead of any of them in the pipeline.
+
 ## Input
 
 The `TypeScriptModelsGenerator` does not use any input data.

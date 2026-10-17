@@ -1,5 +1,11 @@
 The `TypeScriptFetchClientsGenerator` class is available in the [`@goast/typescript`](https://www.npmjs.com/package/@goast/typescript) NPM package.
 
+## Purpose
+
+The `TypeScriptFetchClientsGenerator` writes one client class per API service (tag), with a method for each endpoint that sends its request through `fetch`. The generated code has no framework dependency and runs wherever `fetch` is available. It uses the global `fetch` function by default, and you can pass another implementation through the client options. Use it when code in your application calls the API and you are not building an Angular application.
+
+If you are building an Angular application, prefer the [Angular Services Generator](TypeScript%20Angular%20Services%20Generator) instead. Its output is injectable services built on Angular's `HttpClient`, and it requires Angular and RxJS in the project. Like the other client and stub generators, this one reads its types from the [Models Generator](TypeScript%20Models%20Generator), so run that generator ahead of it in the pipeline.
+
 ## Input
 
 The `TypeScriptFetchClientsGenerator` requires the following input data:

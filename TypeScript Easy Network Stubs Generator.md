@@ -1,5 +1,11 @@
 The `TypeScriptEasyNetworkStubsGenerator` class is available in the [`@goast/typescript`](https://www.npmjs.com/package/@goast/typescript) NPM package.
 
+## Purpose
+
+The `TypeScriptEasyNetworkStubsGenerator` writes one stub class per API service (tag), built on the `easy-network-stub` package. Each stub class has a `stub_*` method for each endpoint to fake its responses, and it can record the requests it receives. Use it in tests of code that calls the API, so that those tests can run without a real server. The test project needs the `easy-network-stub` package installed.
+
+The stubs fake the API and do not call it, so they are not a replacement for a client in application code. Use the [Fetch Clients Generator](TypeScript%20Fetch%20Clients%20Generator) or the [Angular Services Generator](TypeScript%20Angular%20Services%20Generator) for that, and the [K6 Clients Generator](TypeScript%20K6%20Clients%20Generator) for load tests. Like the client generators, this one reads its types from the [Models Generator](TypeScript%20Models%20Generator), so run that generator ahead of it in the pipeline.
+
 ## Input
 
 The `TypeScriptEasyNetworkStubsGenerator` requires the following input data:
