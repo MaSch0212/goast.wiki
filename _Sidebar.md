@@ -19,3 +19,4 @@
     - [Go](Go%20Generators)
         - [Go Models Generator](Go%20Models%20Generator)
         - [Go Servers Generator](Go%20Servers%20Generator)
+        - [Go Clients Generator](Go%20Clients%20Generator)

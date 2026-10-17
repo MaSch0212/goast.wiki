@@ -4,7 +4,7 @@ languages, and you can combine as many of them as you like in a single run — s
 
 - [TypeScript](TypeScript%20Generators) — models, `fetch` clients, Angular services, network stubs and k6 clients.
 - [Kotlin](Kotlin%20Generators) — models, OkHttp3 clients, Spring controllers and Spring reactive web clients.
-- [Go](Go%20Generators) — models and `net/http` servers.
+- [Go](Go%20Generators) — models, `net/http` servers and `net/http` clients.
 
 If none of them fits, you can write your own; every shipped generator is also extensible. See
 [Generation Pipeline](Generation%20Pipeline) for the provider model and [The AST](The%20AST) for how generated
