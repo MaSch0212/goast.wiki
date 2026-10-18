@@ -19,5 +19,6 @@ Start here if you want to understand how gOAst works, extend a generator, or wri
     - [TypeScript](TypeScript%20Generators)
     - [Kotlin](Kotlin%20Generators)
     - [Go](Go%20Generators)
+    - [C#](CSharp%20Generators)
 
 Use the sidebar to navigate the wiki.
